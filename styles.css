@@ -1,0 +1,844 @@
+:root {
+    --bg-color: #0b0f19;
+    --text-color: #f8fafc;
+    --glass-bg: rgba(30, 41, 59, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.5);
+
+    --star5-color: #fbbf24;
+    --star5-bg: rgba(251, 191, 36, 0.15);
+    --star5-glow: rgba(251, 191, 36, 0.8);
+
+    --star4-color: #c084fc;
+    --star4-bg: rgba(192, 132, 252, 0.15);
+    --star4-glow: rgba(192, 132, 252, 0.8);
+
+    --star3-color: #38bdf8;
+    --star3-bg: rgba(56, 189, 248, 0.15);
+    --star3-glow: rgba(56, 189, 248, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(192, 132, 252, 0.15), transparent 25%);
+    min-height: 100vh;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Star background animation */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="20" cy="20" r="1" fill="white" opacity="0.5"/><circle cx="200" cy="100" r="2" fill="white" opacity="0.3"/><circle cx="350" cy="300" r="1.5" fill="white" opacity="0.8"/><circle cx="100" cy="350" r="1" fill="white" opacity="0.4"/></svg>') repeat;
+    animation: panStars 60s linear infinite;
+}
+
+@keyframes panStars {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 800px 800px;
+    }
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: var(--glass-bg);
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, #60a5fa, #c084fc, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.currency-panel {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+}
+
+.currency-icon {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.btn-small {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+/* Main Banner */
+.banner-area {
+    position: relative;
+    height: 320px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Dynamic abstract background for banner */
+.banner-area::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg,
+            transparent 0deg,
+            rgba(192, 132, 252, 0.2) 60deg,
+            transparent 120deg,
+            rgba(59, 130, 246, 0.2) 180deg,
+            transparent 240deg,
+            rgba(251, 191, 36, 0.2) 300deg,
+            transparent 360deg);
+    animation: rotateBanner 15s linear infinite;
+    z-index: 1;
+}
+
+.banner-area::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+    border-radius: 22px;
+    z-index: 2;
+}
+
+@keyframes rotateBanner {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.banner-content {
+    position: relative;
+    z-index: 3;
+    padding: 2rem;
+}
+
+.banner-content h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.drop-rates {
+    font-size: 1.1rem;
+    background: rgba(0, 0, 0, 0.4);
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.rate-5 {
+    color: var(--star5-color);
+    text-shadow: 0 0 10px var(--star5-color);
+}
+
+.rate-4 {
+    color: var(--star4-color);
+    text-shadow: 0 0 10px var(--star4-color);
+}
+
+.rate-3 {
+    color: var(--star3-color);
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.glow-btn {
+    padding: 1.2rem 3.5rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.glow-btn:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.6);
+}
+
+.glow-btn:active {
+    transform: scale(0.95);
+}
+
+.glow-btn:hover::before {
+    left: 150%;
+}
+
+.glow-btn.gold {
+    background: linear-gradient(135deg, #d97706, #dc2626);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+.glow-btn.gold:hover {
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.6);
+}
+
+.glow-btn small {
+    font-size: 0.95rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-top: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Full Screen Gacha Result Overlay */
+#gacha-result {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 6, 15, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+#gacha-result.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#result-title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s;
+}
+
+#result-title.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    max-width: 1000px;
+    margin-bottom: 3rem;
+    perspective: 1000px;
+}
+
+.gacha-card {
+    width: 150px;
+    height: 220px;
+    background: #1e293b;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1.2rem 0.8rem;
+    position: relative;
+    transform: rotateY(-90deg) scale(0.8);
+    opacity: 0;
+    animation: revealCard 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform-origin: center;
+}
+
+@keyframes revealCard {
+    to {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Glow effects for different rarities */
+.card-star-5 {
+    border: 2px solid var(--star5-color);
+    box-shadow: 0 0 20px var(--star5-glow), inset 0 0 20px var(--star5-bg);
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.25), #111827);
+}
+
+.card-star-4 {
+    border: 2px solid var(--star4-color);
+    box-shadow: 0 0 15px var(--star4-glow), inset 0 0 15px var(--star4-bg);
+    background: linear-gradient(180deg, rgba(192, 132, 252, 0.25), #111827);
+}
+
+.card-star-3 {
+    border: 1px solid var(--star3-color);
+    box-shadow: 0 0 10px var(--star3-glow), inset 0 0 10px var(--star3-bg);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.2), #111827);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: auto;
+    margin-top: 1rem;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s;
+}
+
+.gacha-card:hover .card-icon {
+    transform: scale(1.1) translateY(-5px);
+}
+
+.card-name {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.card-stars {
+    color: var(--star5-color);
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+}
+
+.card-star-4 .card-stars {
+    color: var(--star4-color);
+}
+
+.card-star-3 .card-stars {
+    color: var(--star3-color);
+}
+
+/* Confetti overlay for 5-star */
+.card-star-5::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
+    opacity: 0;
+    animation: flash 1s ease-out forwards;
+    animation-delay: inherit;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+#close-result-btn {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    margin-top: 2rem;
+    opacity: 1;
+    transition: all 0.3s;
+}
+
+#close-result-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Inventory section */
+.inv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.inventory {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.inventory h3 {
+    font-size: 1.8rem;
+    color: #fff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inventory h3::before {
+    content: '🎒';
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 1rem;
+    min-height: 120px;
+}
+
+.empty-inv {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+.sell-btn {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s, background 0.2s;
+}
+
+.sell-btn:hover {
+    background: #059669;
+}
+
+.inv-item {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+}
+
+.inv-item:hover {
+    transform: translateY(-8px);
+}
+
+.inv-item:hover .sell-btn {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+.inv-item.star-5 {
+    border-bottom: 4px solid var(--star5-color);
+    box-shadow: 0 5px 15px rgba(251, 191, 36, 0.1);
+}
+
+.inv-item.star-5:hover {
+    box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+}
+
+.inv-item.star-4 {
+    border-bottom: 4px solid var(--star4-color);
+    box-shadow: 0 5px 15px rgba(192, 132, 252, 0.1);
+}
+
+.inv-item.star-4:hover {
+    box-shadow: 0 8px 20px rgba(192, 132, 252, 0.3);
+}
+
+.inv-item.star-3 {
+    border-bottom: 4px solid var(--star3-color);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.1);
+}
+
+.inv-item.star-3:hover {
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+}
+
+.inv-icon {
+    font-size: 2.2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.inv-name {
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 0.2rem;
+}
+
+.inv-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 800;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Summon Animation Overlay */
+#summon-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 6, 15, 0.95);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#summon-animation.hidden {
+    display: none;
+}
+
+.sky-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 100%, #1e293b 0%, #020617 80%);
+    opacity: 0;
+    animation: fadeInBg 0.5s forwards;
+}
+
+@keyframes fadeInBg {
+    to {
+        opacity: 1;
+    }
+}
+
+.beam-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+}
+
+.wish-beam {
+    position: absolute;
+    top: -300px;
+    width: 8px;
+    height: 100px;
+    background: #fff;
+    border-radius: 50px;
+    opacity: 0;
+    transform-origin: bottom center;
+}
+
+.wish-beam::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 150px;
+    background: inherit;
+    border-radius: 50px;
+    filter: blur(20px);
+    opacity: 0.8;
+}
+
+.wish-beam::after {
+    content: '';
+    position: absolute;
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 400px;
+    background: linear-gradient(to top, inherit, transparent);
+    filter: blur(10px);
+    opacity: 0.6;
+}
+
+/* Colors based on rarity */
+.wish-beam.star-5 {
+    background: #fbbf24;
+    box-shadow: 0 0 100px 20px #f59e0b;
+}
+
+.wish-beam.star-4 {
+    background: #c084fc;
+    box-shadow: 0 0 100px 20px #a855f7;
+}
+
+.wish-beam.star-3 {
+    background: #38bdf8;
+    box-shadow: 0 0 80px 15px #0ea5e9;
+}
+
+@keyframes shootBeam {
+    0% {
+        transform: translateY(-200px) scaleY(1);
+        opacity: 1;
+    }
+
+    60% {
+        transform: translateY(50vh) scaleY(1.5);
+        opacity: 1;
+    }
+
+    80% {
+        transform: translateY(60vh) scaleY(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(60vh) scaleY(0);
+        opacity: 0;
+    }
+}
+
+.shockwave {
+    position: absolute;
+    top: 60vh;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 20px solid #fff;
+    opacity: 0;
+}
+
+.shockwave.star-5 {
+    border-color: #fbbf24;
+    box-shadow: 0 0 50px #fbbf24, inset 0 0 50px #fbbf24;
+}
+
+.shockwave.star-4 {
+    border-color: #c084fc;
+    box-shadow: 0 0 50px #c084fc, inset 0 0 50px #c084fc;
+}
+
+.shockwave.star-3 {
+    border-color: #38bdf8;
+    box-shadow: 0 0 50px #38bdf8, inset 0 0 50px #38bdf8;
+}
+
+@keyframes explodeShockwave {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+        border-width: 50px;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(15);
+        opacity: 0;
+        border-width: 2px;
+    }
+}
+
+.flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 91;
+}
+
+@keyframes flashScreen {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Ensure Gacha Result is above flash and meteor */
+#gacha-result {
+    z-index: 95;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .glow-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .banner-content h2 {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Summons - Premium Gacha Game</title>
+    <meta name="description"
+        content="Experience the thrill of rolling 5-star items in this dynamic and beautiful gacha simulator.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="stars-bg"></div>
+    <div class="container">
+        <header>
+            <h1>Cosmic Summons</h1>
+            <div class="currency-panel">
+                <span class="currency-icon" title="Gems">💎</span>
+                <span id="gem-count">1600</span>
+                <button id="add-gems-btn" class="glass-btn btn-small" title="Get Free Gems!">+</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="banner-area" id="main-banner">
+                <div class="banner-content">
+                    <h2>Galactic Legends</h2>
+                    <p class="drop-rates">Drop rates: <span class="rate-5">★★★★★ 1%</span> | <span class="rate-4">★★★★
+                            9%</span> | <span class="rate-3">★★★ 90%</span></p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="pull-1-btn" class="glow-btn pull-btn">
+                    <span>Summon 1x</span>
+                    <small>💎 160</small>
+                </button>
+                <button id="pull-10-btn" class="glow-btn pull-btn gold">
+                    <span>Summon 10x</span>
+                    <small>💎 1600</small>
+                </button>
+            </div>
+
+            <div id="gacha-result" class="hidden">
+                <h2 id="result-title" class="hidden">Summon Complete</h2>
+                <div class="cards-container" id="cards-container"></div>
+                <button id="close-result-btn" class="glass-btn hidden">Accept Destiny</button>
+            </div>
+        </main>
+
+        <aside class="inventory">
+            <div class="inv-header">
+                <h3>Inventory</h3>
+                <button id="quick-sell-btn" class="glass-btn btn-small tooltip"
+                    title="Sell all 3★ (10 gems each)">💰</button>
+            </div>
+            <div id="inventory-list" class="inventory-grid">
+                <div class="empty-inv">Your inventory is empty. Start summoning!</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Summon Animation Overlay -->
+    <div id="summon-animation" class="hidden">
+        <div class="sky-bg"></div>
+        <div class="beam-container">
+            <div id="summon-meteor" class="wish-beam"></div>
+        </div>
+        <div id="shockwave" class="shockwave"></div>
+        <div id="flash-overlay" class="flash"></div>
+    </div>
+
+    <!-- Canvas Confetti for winning effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
